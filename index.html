@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Automation for Executive Support Professionals — Digital Scholar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F5EDD6;
+    --gold-pale: #FBF7EE;
+    --ink: #1A1410;
+    --ink-mid: #3D3228;
+    --ink-soft: #6B5C4E;
+    --ink-muted: #9E8E82;
+    --cream: #FDFAF5;
+    --cream-dark: #F3EDE3;
+    --white: #FFFFFF;
+    --border: rgba(201,168,76,0.25);
+    --border-light: rgba(201,168,76,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.10);
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative; z-index: 1;
+  }
+  .brand-mark {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .confidential-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+  .cover-body { position: relative; z-index: 1; }
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5.5vw, 66px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .cover-title span { color: var(--gold); font-style: italic; }
+  .cover-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 56px;
+    max-width: 560px;
+    line-height: 1.65;
+  }
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 760px;
+  }
+  .meta-item {
+    padding: 20px 24px;
+    border-right: 1px solid rgba(201,168,76,0.15);
+  }
+  .meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-bottom: 6px;
+  }
+  .meta-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .cover-bottom {
+    position: relative; z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 28px;
+  }
+  .prepared-by {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+  .prepared-by strong {
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .contact-info {
+    text-align: right;
+    font-size: 11px;
+    color: rgba(201,168,76,0.55);
+    line-height: 1.8;
+  }
+
+  /* MAIN */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  /* OBJECTIVE BLOCK */
+  .objective-block {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 48px 52px;
+    margin-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .objective-block::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  .obj-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .objective-block p {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.75;
+    max-width: 640px;
+    position: relative; z-index: 1;
+  }
+  .objective-block p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* AUDIENCE BLOCK */
+  .audience-block {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 72px;
+  }
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .audience-card {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .audience-card .role {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .audience-card .note {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .audience-stat-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .audience-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .audience-stat .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* SECTION HEADER */
+  .section-header { margin-bottom: 40px; }
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border-light);
+    margin: 64px 0;
+  }
+
+  /* SESSION FLOW TIMELINE */
+  .timeline {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 72px;
+  }
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .timeline-time {
+    background: var(--gold-pale);
+    padding: 20px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    line-height: 1.3;
+  }
+  .timeline-content {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+  }
+  .timeline-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* MODULE CARDS */
+  .modules-section { margin-bottom: 72px; }
+  .module-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .module-header {
+    background: var(--ink);
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .module-header-left { display: flex; align-items: center; gap: 16px; }
+  .module-num {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    white-space: nowrap;
+  }
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .module-duration {
+    font-size: 11px;
+    color: rgba(201,168,76,0.55);
+    white-space: nowrap;
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .module-body { padding: 28px 32px; }
+  .module-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-style: italic;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .module-topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    margin-bottom: 20px;
+  }
+  .topic-item {
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .topic-item::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .module-outcome {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--ink-mid);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .module-outcome strong {
+    color: var(--gold);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* SUBLABEL inside module */
+  .sub-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    margin-top: 20px;
+  }
+
+  /* CLAUDE MASTERY LAYERS */
+  .layer-card {
+    background: var(--cream);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 14px;
+  }
+  .layer-card:last-child { margin-bottom: 0; }
+  .layer-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .layer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .layer-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .layer-topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+  }
+  .layer-demo {
+    background: var(--ink);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .layer-demo::before {
+    content: '▶';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  /* INCLUSIONS */
+  .inclusions {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 72px;
+  }
+  .inclusions h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .inclusions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .inclusion-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .tick {
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 18px;
+  }
+
+  /* DELIVERY TABLE */
+  .delivery-table {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 72px;
+  }
+  .delivery-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .delivery-row:last-child { border-bottom: none; }
+  .delivery-label {
+    background: var(--gold-pale);
+    padding: 16px 24px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-mid);
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+  }
+  .delivery-value {
+    padding: 16px 24px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+  }
+
+  /* NOTES */
+  .notes-section {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 40px 48px;
+    margin-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .notes-section::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .notes-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .note-item {
+    display: flex;
+    gap: 14px;
+    font-size: 13.5px;
+    color: rgba(253,250,245,0.6);
+    margin-bottom: 12px;
+    line-height: 1.65;
+    position: relative; z-index: 1;
+  }
+  .note-item::before {
+    content: '↗';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .note-item:last-child { margin-bottom: 0; }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 52px 56px;
+    margin-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-section::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .about-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+    border: 2px solid rgba(201,168,76,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .about-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .about-title-line {
+    font-size: 13px;
+    color: rgba(201,168,76,0.65);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+  .about-section p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.8;
+    max-width: 620px;
+    position: relative; z-index: 1;
+    margin-bottom: 8px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+    position: relative; z-index: 1;
+  }
+  .astat {
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .astat .aval {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .astat .albl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.4;
+  }
+
+  /* CTA BLOCK */
+  .cta-block {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 52px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 72px;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .cta-block::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+  .cta-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .cta-block p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    max-width: 520px;
+    margin: 0 auto 28px;
+    line-height: 1.65;
+    position: relative; z-index: 1;
+  }
+  .cta-contact {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+    position: relative; z-index: 1;
+  }
+  .cta-links {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    position: relative; z-index: 1;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    padding: 40px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-brand {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    width: 100%;
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  @media (max-width: 700px) {
+    .cover { padding: 40px 28px; }
+    .cover-bottom { flex-direction: column; gap: 20px; }
+    .contact-info { text-align: left; }
+    .cover-meta-grid { grid-template-columns: 1fr 1fr; }
+    .meta-item { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .meta-item:last-child { border-bottom: none; }
+    .page { padding: 48px 24px; }
+    .objective-block { padding: 32px 28px; }
+    .about-section, .notes-section, .cta-block { padding: 36px 28px; }
+    .footer { padding: 32px 28px; flex-direction: column; align-items: flex-start; }
+    .module-topics, .layer-topics { grid-template-columns: 1fr; }
+    .module-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .delivery-row { grid-template-columns: 1fr; }
+    .delivery-label { border-right: none; border-bottom: 1px solid var(--border); }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .audience-grid { grid-template-columns: 1fr 1fr; }
+    .inclusions-grid { grid-template-columns: 1fr; }
+    .timeline-row { grid-template-columns: 80px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="brand-mark">Digital Scholar</div>
+    <div class="confidential-tag">Confidential</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">AI Training Curriculum — Executive Support Professionals</div>
+    <h1 class="cover-title">AI &amp; Automation<br>for the <span>Executive Office</span></h1>
+    <p class="cover-subtitle">A focused 2-hour training programme for Executive Secretaries, Board Secretaries, EAs, PAs, and Office Managers — built to save time, sharpen communication, and automate the work that never stops repeating.</p>
+    <div class="cover-meta-grid">
+      <div class="meta-item">
+        <div class="meta-label">Duration</div>
+        <div class="meta-value">2 Hours</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Format</div>
+        <div class="meta-value">Onsite</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Delegates</div>
+        <div class="meta-value">75–100 Professionals</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Modules</div>
+        <div class="meta-value">3 Core Modules</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Audience</div>
+        <div class="meta-value">Senior Admin &amp; EA Roles</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="prepared-by">
+      <strong>Rishi Jain</strong>
+      Founder, Digital Scholar
+    </div>
+    <div class="contact-info">
+      bde@digitalscholar.in<br>
+      digitalscholar.in/corporate-training
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page">
+
+  <!-- OBJECTIVE -->
+  <div class="objective-block">
+    <div class="obj-label">Programme Objective</div>
+    <p>Executive support professionals carry the invisible load of the leadership office: every email, every minute, every briefing, every last-minute request. <strong>This programme moves every person in the room from doing everything manually to using Claude as a personal Executive Assistant — one that never sleeps, never loses context, and handles the repetitive layer so they can focus on the work that actually needs them.</strong></p>
+  </div>
+
+  <!-- AUDIENCE -->
+  <div class="section-header">
+    <div class="section-eyebrow">Delegate Profile</div>
+    <h2 class="section-title">Who is in the room</h2>
+  </div>
+
+  <div class="audience-block">
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="role">Executive Secretaries</div>
+        <div class="note">Supporting C-suite and top management offices</div>
+      </div>
+      <div class="audience-card">
+        <div class="role">Board Secretaries</div>
+        <div class="note">Managing board communications and governance documentation</div>
+      </div>
+      <div class="audience-card">
+        <div class="role">Executive Assistants</div>
+        <div class="note">End-to-end support for senior leadership</div>
+      </div>
+      <div class="audience-card">
+        <div class="role">Personal Assistants</div>
+        <div class="note">Direct support to individual senior executives</div>
+      </div>
+      <div class="audience-card">
+        <div class="role">Office Managers</div>
+        <div class="note">Running the operations of leadership-level offices</div>
+      </div>
+      <div class="audience-card">
+        <div class="role">Senior Admin Professionals</div>
+        <div class="note">Experienced professionals supporting top management</div>
+      </div>
+    </div>
+    <div class="audience-stat-row">
+      <div class="audience-stat"><span class="dot"></span> 75–100 delegates expected</div>
+      <div class="audience-stat"><span class="dot"></span> Predominantly Omani, Indian, and Filipino professionals</div>
+      <div class="audience-stat"><span class="dot"></span> All support top management and leadership offices</div>
+    </div>
+  </div>
+
+  <!-- SESSION FLOW -->
+  <div class="section-header">
+    <div class="section-eyebrow">Session Flow</div>
+    <h2 class="section-title">2 hours. 3 modules. One transformation.</h2>
+  </div>
+
+  <div class="timeline" style="margin-bottom: 52px;">
+    <div class="timeline-row">
+      <div class="timeline-time">20 min</div>
+      <div class="timeline-content"><div class="timeline-label">Module 1 — AI Literacy for the Executive Office</div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">25 min</div>
+      <div class="timeline-content"><div class="timeline-label">Module 2 — Prompt Engineering &amp; the C.R.A.F.T. Framework</div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">45 min</div>
+      <div class="timeline-content"><div class="timeline-label">Module 3 — Claude Mastery for Executive Support</div></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">10 min</div>
+      <div class="timeline-content"><div class="timeline-label">Closing — Your 30-Day Claude Starter Plan</div></div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- MODULES -->
+  <div class="section-header">
+    <div class="section-eyebrow">Curriculum</div>
+    <h2 class="section-title">Module by module</h2>
+  </div>
+
+  <div class="modules-section">
+
+    <!-- MODULE 1 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Module 01</div>
+          <div class="module-title">AI Literacy for the Executive Office</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">A grounded, jargon-free introduction to what AI actually is, what makes the different tools different, and the one non-negotiable rule for anyone who handles sensitive leadership-level information.</div>
+        <div class="module-topics">
+          <div class="topic-item">The difference between AI tools: ChatGPT, Claude, and Gemini — which one is best for what</div>
+          <div class="topic-item">What AI is genuinely good at vs where a human needs to stay in the loop</div>
+          <div class="topic-item">Responsible usage: what should never go into an AI tool — confidential board data, personal information, sensitive correspondence</div>
+          <div class="topic-item">How to spot an AI hallucination before it reaches your executive's desk</div>
+          <div class="topic-item">The mindset shift: from search engine to thinking partner</div>
+          <div class="topic-item">Why Claude is different — built for long, detailed, nuanced work, not quick one-liners</div>
+        </div>
+        <div class="module-outcome">
+          <strong>Live Demo:</strong>
+          Ask Claude to summarise a 3-page meeting agenda into 5 bullet points in 30 seconds. The room sees the time saved in real time.
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 2 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Module 02</div>
+          <div class="module-title">Prompt Engineering and the C.R.A.F.T. Framework</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">The single most important skill in this programme. Getting poor outputs from AI is almost always a prompt problem, not an AI problem. C.R.A.F.T. fixes that — and every delegate leaves with prompts they built themselves for their actual daily tasks.</div>
+
+        <div class="sub-label">The C.R.A.F.T. Framework</div>
+        <div class="module-topics" style="margin-bottom: 20px;">
+          <div class="topic-item"><strong style="color:var(--ink);">C — Curate:</strong> give Claude context — who you are, your executive's preferences, the situation</div>
+          <div class="topic-item"><strong style="color:var(--ink);">R — Refine:</strong> be specific about format, length, and tone</div>
+          <div class="topic-item"><strong style="color:var(--ink);">A — Audience:</strong> tell Claude who will read this output and what they need to feel</div>
+          <div class="topic-item"><strong style="color:var(--ink);">F — Feedback:</strong> ask Claude to iterate, push back, give options</div>
+          <div class="topic-item"><strong style="color:var(--ink);">T — Track:</strong> save the prompts that work and build a personal library</div>
+          <div class="topic-item">Role-based prompting: asking Claude to write as a chief of staff, a legal reviewer, or a senior diplomat</div>
+        </div>
+
+        <div class="sub-label">Hands-On Exercise (10 minutes)</div>
+        <div class="module-topics" style="margin-bottom: 20px;">
+          <div class="topic-item">Every delegate writes a CRAFT prompt for their single most repeated daily task</div>
+          <div class="topic-item">Live comparison of before and after — the room sees the quality difference immediately</div>
+          <div class="topic-item">Examples covered: declining a meeting diplomatically, summarising a long email thread, drafting a briefing note</div>
+        </div>
+
+        <div class="module-outcome">
+          <strong>Outcome:</strong>
+          Every delegate leaves with at least one working prompt for their real job — not a hypothetical exercise, not a generic template.
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Module 03</div>
+          <div class="module-title">Claude Mastery for Executive Support</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">This is where the session goes deep. Not Claude as a chatbot. Claude as a personal Executive Assistant that knows your office, connects to your tools, and handles the repetitive layer of the job without being asked twice. Three layers, each building on the last.</div>
+
+        <!-- LAYER 1 -->
+        <div class="layer-card">
+          <div class="layer-tag">Layer 1</div>
+          <div class="layer-title">Claude as Your Daily EA — The Fundamentals</div>
+          <div class="layer-desc">The 5 things Claude does better than any other tool for this audience specifically — and why it matters for people who support executives at the highest level.</div>
+          <div class="layer-topics">
+            <div class="topic-item">What makes Claude different: longer memory, better reasoning, safer for sensitive professional work</div>
+            <div class="topic-item">Drafting high-stakes executive communication without losing nuance</div>
+            <div class="topic-item">Summarising long documents, board packs, and reports in seconds</div>
+            <div class="topic-item">Thinking through complex or sensitive situations before you respond</div>
+            <div class="topic-item">Maintaining tone and style consistency across all outgoing communication</div>
+            <div class="topic-item">Handling diplomatic language: decline letters, rescheduling messages, holding statements</div>
+          </div>
+          <div class="layer-demo">Live demos: draft a decline letter for the CEO with the right tone · summarise a 10-page board report into a 1-page brief · rewrite a blunt internal email to sound measured and professional</div>
+        </div>
+
+        <!-- LAYER 2 -->
+        <div class="layer-card">
+          <div class="layer-tag">Layer 2</div>
+          <div class="layer-title">Inside Claude — How It Actually Works</div>
+          <div class="layer-desc">Understanding the engine before driving it. This layer covers Claude's interface, memory behaviour, models, and what to upload directly so Claude does the reading for you.</div>
+          <div class="layer-topics">
+            <div class="topic-item">Claude's interface: Chat, Projects, Artifacts, and file uploads — what each one does and when to use it</div>
+            <div class="topic-item">Memory and context: why Claude remembers within a session and how to work with that</div>
+            <div class="topic-item">Model selection: Haiku for quick tasks, Sonnet for the majority of office work, Opus for complex analysis</div>
+            <div class="topic-item">Uploading documents directly: board packs, reports, contracts — Claude reads them so you don't have to re-read every line</div>
+            <div class="topic-item">Claude Projects: setting up a dedicated workspace pre-loaded with your executive's preferences and communication style</div>
+            <div class="topic-item">Data safety: what Anthropic does with inputs and what that means for handling sensitive leadership information</div>
+          </div>
+          <div class="layer-demo">Live demo: upload a multi-page document and ask Claude 5 different questions about it — without reading a single line manually</div>
+        </div>
+
+        <!-- LAYER 3 -->
+        <div class="layer-card">
+          <div class="layer-tag">Layer 3</div>
+          <div class="layer-title">Outside Claude — Connectors, MCP, and Automation</div>
+          <div class="layer-desc">Where Claude stops being a chat window and starts running the office. MCP (Model Context Protocol) gives Claude permission to talk to the tools the office already uses — without copy-pasting, without switching tabs, without starting from scratch.</div>
+          <div class="layer-topics">
+            <div class="topic-item">What MCP is in plain English: Claude getting permission to read and act in your other tools</div>
+            <div class="topic-item">Calendar apps: Claude reads the schedule and drafts a daily executive briefing automatically</div>
+            <div class="topic-item">Email: Claude monitors the inbox and suggests prioritised, drafted responses</div>
+            <div class="topic-item">Google Drive and SharePoint: Claude reads files directly — no copy-pasting, no manual extraction</div>
+            <div class="topic-item">Notion, Asana, and project tools: Claude creates tasks, updates trackers, and pulls status reports</div>
+            <div class="topic-item">Zapier and Make: trigger Claude actions automatically — new email arrives, drafted reply goes out</div>
+            <div class="topic-item">The 3-question automation test: Is it repetitive? Is it rule-based? Does it take more than 30 minutes a week? If yes, Claude can handle it.</div>
+            <div class="topic-item">The vision: an executive office where the repetitive admin layer runs itself</div>
+          </div>
+          <div class="layer-demo">Live demo: Claude reads a document from Drive and generates a formatted briefing note without a single manual step</div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <div class="module-outcome">
+            <strong>Outcome:</strong>
+            Delegates understand Claude not just as a chat tool but as a connected, configurable system — one that can be set up to handle the repetitive layer of the executive office and free up the professional for the work that actually requires them.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- TAKEAWAYS -->
+  <div class="inclusions">
+    <h3>What Every Delegate Receives</h3>
+    <div class="inclusions-grid">
+      <div class="inclusion-item"><span class="tick">✓</span><span>C.R.A.F.T. prompt framework reference card — printed and ready to use</span></div>
+      <div class="inclusion-item"><span class="tick">✓</span><span>20 ready-to-use Claude prompts built for executive support roles (email, minutes, briefs, scheduling, board reports)</span></div>
+      <div class="inclusion-item"><span class="tick">✓</span><span>Claude Projects setup guide with a sample "executive office context" template</span></div>
+      <div class="inclusion-item"><span class="tick">✓</span><span>AI tools cheat sheet — the right tool mapped to the right task</span></div>
+      <div class="inclusion-item"><span class="tick">✓</span><span>MCP connectors overview — which tools Claude can connect to and how to get started</span></div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ABOUT -->
+  <div class="about-section">
+    <div class="about-header">
+      <div class="avatar">RJ</div>
+      <div>
+        <div class="about-name">Rishi Jain</div>
+        <div class="about-title-line">Founder, Digital Scholar · Corporate AI Trainer · India</div>
+      </div>
+    </div>
+    <p>Rishi Jain is one of India's most sought-after corporate AI trainers and the Founder of Digital Scholar, recognised as the Best Digital Marketing Institute in India in 2024 by Elets. He has delivered AI training to teams at Deloitte, Lakme, Publicis Sapient, Axis Bank, Atlas Copco, Access Bank, and 50+ organisations across banking, FMCG, manufacturing, consumer healthcare, and edtech.</p>
+    <p>His training is not theoretical. Every session is built around live demonstrations, real workflows, and exercises that participants use the same day. He does not teach tools. He teaches how to delegate work to AI — and then proves it live in the room.</p>
+    <div class="about-stats">
+      <div class="astat">
+        <div class="aval">50+</div>
+        <div class="albl">Corporate Clients Trained</div>
+      </div>
+      <div class="astat">
+        <div class="aval">20+</div>
+        <div class="albl">AI Tools Taught Live</div>
+      </div>
+      <div class="astat">
+        <div class="aval">3 Levels</div>
+        <div class="albl">AI Mastery Framework</div>
+      </div>
+      <div class="astat">
+        <div class="aval">60%</div>
+        <div class="albl">Live Demo Ratio Per Session</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes-section">
+    <h3>Delivery Notes</h3>
+    <div class="note-item">This session is designed for a large room (75–100 delegates). The live demo format works especially well at scale — the audience watches in real time and replicates on their own devices during the hands-on exercise.</div>
+    <div class="note-item">All examples, prompts, and demos are built around real executive support scenarios — not generic business cases. Everything shown in the room reflects the actual work this audience does every day.</div>
+    <div class="note-item">Delegates are encouraged to bring a laptop or tablet. The hands-on exercise in Module 2 requires access to Claude — a free account is sufficient. Setup instructions can be shared in advance.</div>
+    <div class="note-item">The curriculum is built to run comfortably within 2 hours with a 10-minute buffer for Q&amp;A. If the audience is particularly engaged with any one module, Layer 3 of Claude Mastery can be delivered as a teaser with a follow-up resource rather than a full live demo.</div>
+  </div>
+
+  <!-- COMMERCIALS -->
+  <div class="section-header">
+    <div class="section-eyebrow">Commercial Proposal</div>
+    <h2 class="section-title">Investment</h2>
+  </div>
+
+  <div class="notes-section" style="margin-bottom: 40px;">
+    <h3>Programme Fee</h3>
+    <div class="note-item">Total investment for the 2-hour AI &amp; Automation for Executive Support Professionals programme: <strong style="color: var(--gold);">&#8377;2,00,000 + GST + Conveyance</strong></div>
+    <div class="note-item">Includes full delivery of all 3 modules — AI Literacy, C.R.A.F.T. Prompt Engineering, and Claude Mastery for Executive Support — for the entire delegate group of 75–100 professionals.</div>
+    <div class="note-item">Includes customised training deck, C.R.A.F.T. prompt reference card, 20 ready-to-use Claude prompts built for executive support roles, Claude Projects setup guide, and all hands-on exercise materials.</div>
+    <div class="note-item">All examples, demos, and exercises are built around real executive support scenarios — not generic business cases.</div>
+  </div>
+
+  <div class="inclusions" style="margin-bottom: 72px;">
+    <h3>Payment Terms</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px;">
+      <div style="background: var(--gold-pale); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;">
+        <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;">First Instalment</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px;">50%</div>
+        <div style="font-size: 13px; color: var(--ink-soft); line-height: 1.6;">Advance payment along with the signed contract to confirm the engagement and block the dates.</div>
+      </div>
+      <div style="background: var(--gold-pale); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;">
+        <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;">Second Instalment</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px;">50%</div>
+        <div style="font-size: 13px; color: var(--ink-soft); line-height: 1.6;">Balance to be paid 2 weeks before the session commences. No exceptions.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h2>Ready to bring this to your team?</h2>
+    <p>Share this with your HR or events lead. Rishi's team will confirm the format, customise for your organisation's tools and context, and confirm all details within 48 hours.</p>
+    <div class="cta-contact">bde@digitalscholar.in</div>
+    <div class="cta-links">digitalscholar.in/corporate-training &nbsp;·&nbsp; linkedin.com/in/rrishijain</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Rishi Jain · Digital Scholar</div>
+  <div class="footer-links">
+    <a href="mailto:bde@digitalscholar.in">bde@digitalscholar.in</a>
+    <a href="https://digitalscholar.in/corporate-training-2/" target="_blank">digitalscholar.in</a>
+    <a href="https://www.linkedin.com/in/rrishijain/" target="_blank">linkedin.com/in/rrishijain</a>
+  </div>
+  <div class="footer-copy">AI &amp; Automation for Executive Support Professionals · Digital Scholar · Confidential</div>
+</div>
+
+</body>
+</html>
